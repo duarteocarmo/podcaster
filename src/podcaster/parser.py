@@ -24,6 +24,7 @@ from podcaster.config import (
     PODCAST_FEED_NAME,
     PODCAST_GUID_BASE_URL,
     PODCAST_IMAGE,
+    PODCAST_LANGUAGE,
     PODCAST_NAME,
     PODCAST_WEBSITE,
     PUBLIC_BUCKET_URL,
@@ -253,6 +254,7 @@ def generate_podcast_feed_from(
 
     fg.podcast.itunes_category(PODCAST_CATEGORIES)  # ty: ignore[unresolved-attribute]
     fg.title(PODCAST_NAME)
+    fg.language(PODCAST_LANGUAGE)
     fg.description(PODCAST_DESCRIPTION)
     fg.link(href=PODCAST_WEBSITE)
     fg.logo(PODCAST_IMAGE)
