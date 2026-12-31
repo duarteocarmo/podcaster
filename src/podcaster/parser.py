@@ -22,6 +22,7 @@ from podcaster.config import (
     PODCAST_CATEGORIES,
     PODCAST_DESCRIPTION,
     PODCAST_FEED_NAME,
+    PODCAST_GUID_BASE_URL,
     PODCAST_IMAGE,
     PODCAST_NAME,
     PODCAST_WEBSITE,
@@ -45,6 +46,7 @@ class ParsedArticle:
     id: str = field(init=False)
     number: int = field(init=False)
     podcast_url: str = field(init=False)
+    podcast_guid: str = field(init=False)
 
     def __post_init__(self):
         if len(self.content) <= 100:
@@ -60,6 +62,9 @@ class ParsedArticle:
 
         self.id = hashlib.md5(self.link.encode()).hexdigest()
         self.podcast_url = f"{PUBLIC_BUCKET_URL}/{RESULTS_DIR}{self.id}.mp3"
+        self.podcast_guid = (
+            f"{PODCAST_GUID_BASE_URL}/{RESULTS_DIR}{self.id}.mp3"
+        )
 
     def preprocess_with_llm(self, model: str):
         logger.info(f"Preprocessing article '{self.title}' with LLM...")
@@ -262,7 +267,7 @@ def generate_podcast_feed_from(
 
     for article in articles:
         fe = fg.add_entry()
-        fe.id(article.podcast_url)
+        fe.id(article.podcast_guid)
         fe.title(article.podcast_title)
         fe.link(href=article.link)
         fe.content(article.podcast_description, type="CDATA")

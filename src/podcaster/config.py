@@ -1,3 +1,5 @@
+import os
+
 # GENERAL
 RESULTS_DIR = "transcripts/"
 TRANSCRIBE_LAST_N_ARTICLES = 25
@@ -36,10 +38,15 @@ QWEN_TTS_TASK_TYPE = "CustomVoice"
 
 # STORAGE
 BUCKET_NAME = "podcaster"
-BUCKET_URL = (
-    "https://cd7ef6e066027aea5df8b21d160a0431.r2.cloudflarestorage.com"
+BUCKET_URL = (os.getenv("BUCKET_URL") or "https://s3.duarteocarmo.com").rstrip(
+    "/"
 )
-PUBLIC_BUCKET_URL = "https://r2.duarteocarmo.com"
+PUBLIC_BUCKET_URL = (
+    os.getenv("PUBLIC_BUCKET_URL") or f"{BUCKET_URL}/{BUCKET_NAME}"
+).rstrip("/")
+PODCAST_GUID_BASE_URL = (
+    os.getenv("PODCAST_GUID_BASE_URL") or "https://r2.duarteocarmo.com"
+).rstrip("/")
 
 # PODCAST
 NAME = "Duarte O.Carmo"
