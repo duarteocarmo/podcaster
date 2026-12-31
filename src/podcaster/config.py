@@ -57,6 +57,7 @@ A podcast version of my personal website. All the episodes are generated from a 
 PODCAST_EXPLICIT = False
 PODCAST_FEED_NAME = "podcast.xml"
 PODCAST_IMAGE = f"{PUBLIC_BUCKET_URL}/cover.png"
+PODCAST_LANGUAGE = "en"
 PODCAST_NAME = f"{NAME}'s articles"
 PODCAST_WEBSITE = WEBSITE
 PODCAST_AUTHOR = {
